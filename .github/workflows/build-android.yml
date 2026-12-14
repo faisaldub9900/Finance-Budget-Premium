@@ -25,6 +25,21 @@ jobs:
         run: npm install
       - name: Create Android project
         run: npx cap add android
+      - name: Apply FBP launcher icon
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          rsvg-convert -w 512 -h 512 icon.svg -o fbp-icon.png
+          rsvg-convert -w 192 -h 192 icon.svg -o www/icon-192.png
+          rsvg-convert -w 512 -h 512 icon.svg -o www/icon-512.png
+          for d in android/app/src/main/res/mipmap-*; do
+            [ -d "$d" ] || continue
+            cp fbp-icon.png "$d/ic_launcher.png"
+            cp fbp-icon.png "$d/ic_launcher_round.png"
+          done
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+          sed -i 's#<string name="app_name">[^<]*</string>#<string name="app_name">Finance Budget Pro</string>#' android/app/src/main/res/values/strings.xml
       - name: Build installable debug APK
         run: |
           npx cap sync android
