@@ -48,7 +48,7 @@ footer{text-align:center;color:#91aabd;font-size:10px;padding:12px 12px 24px}foo
 .folder-total{font-weight:800;color:#6ee7c0;margin:8px 0}
 .pdf-file{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px;background:#10263b;border:1px solid #2d4a62;border-radius:12px;margin-top:8px}.pdf-file small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.budget-history{max-height:220px;overflow:auto;margin-top:8px}
 .private-style-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.private-style-btn{background:#fff1f2;border:1px solid #f9a8d4;color:#9d174d;text-align:left;min-height:54px}
+.my-life-icon{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:10px;background:#fce7f3;font-size:22px;vertical-align:middle}.private-style-btn{display:flex;align-items:center;gap:5px;background:#fff1f2;border:1px solid #f9a8d4;color:#9d174d;text-align:left;min-height:54px}
 .private-record{background:#fff;border:1px solid #fbcfe8;border-radius:12px;padding:11px;margin-top:8px;color:#334155}
 .private-record small{display:block;color:#64748b;margin-top:4px}
 .private-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -200,7 +200,7 @@ body{background:radial-gradient(ellipse at 5% 0%,#d5efe5 0,transparent 34%),radi
 <body><div id="appSplash" aria-label="Finance Budget loading"><img src="./splash.svg" alt="Finance Budget"><div class="splash-loader"></div></div><div class="app">
 <header class="premium-header"><div class="brand-row"><div class="fb-monogram"><span>F</span><i>B</i><small>PK</small></div><div class="brand-copy"><div class="brand">FINANCE <span>BUDGET</span></div><div class="sub">ذاتی مالیاتی مینیجر · پاکستان</div></div><div class="brand-ornament">₨</div></div><div class="brand-tagline">اپنے پیسے کا مکمل حساب — ایک ہی جگہ</div><button id="installAppBtn" class="install-app" type="button">📲 موبائل میں ایپ انسٹال کریں</button></header>
 <nav>
-<button class="active" data-tab="home">Dashboard</button><button data-tab="transactions">Entries</button><button data-tab="pdfs">WhatsApp PDFs</button><button data-tab="currency">Currency</button><button data-tab="loans">ادھار / قرض</button><button data-tab="backup">Backup</button>
+<button class="active" data-tab="home">Dashboard</button><button data-tab="music">🎵 Music Player</button><button data-tab="transactions">Entries</button><button data-tab="pdfs">WhatsApp PDFs</button><button data-tab="currency">Currency</button><button data-tab="loans">ادھار / قرض</button><button data-tab="backup">Backup</button>
 </nav>
 <main>
 <section class="view active" id="home">
@@ -230,7 +230,7 @@ body{background:radial-gradient(ellipse at 5% 0%,#d5efe5 0,transparent 34%),radi
 <div class="row"><div class="field"><label>تاریخ</label><input id="txDate" type="date"></div><div class="field"><label> </label><button class="primary" id="addTx" style="width:100%">محفوظ کریں</button></div></div></div>
 <div class="card"><h2>حالیہ ریکارڈ</h2><div id="recent"></div></div>
 </section>
-<section class="view" id="transactions"><div class="card"><h2>تمام انٹریز · History</h2><p class="muted">ایک یا کئی انٹری منتخب کریں، پھر صرف منتخب ریکارڈ حذف کریں۔ باقی ڈیٹا محفوظ رہے گا۔</p><button class="danger" id="deleteSelectedTx" type="button" style="width:100%;margin:8px 0" disabled>منتخب انٹریاں حذف کریں (0)</button><div class="field"><select id="filter"><option value="all">تمام ریکارڈ</option><option value="income">صرف آمدنی</option><option value="expense">صرف اخراجات</option><option value="transfer">صرف منتقلی</option><option value="folder">فولڈر کے حساب سے</option></select></div><div id="allTx"></div></div></section>
+<section class="view" id="music"><div class="card"><h2>🎵 Music Player · Audio / Video Library</h2><div class="notice">اپنے موبائل سے اپنی آڈیو یا ویڈیو فائل منتخب کریں۔ فائلیں اسی ڈیوائس کے محفوظ براؤزر اسٹوریج میں رہیں گی۔ Repeat، Play/Pause، فائل حذف اور ڈاؤن لوڈ دستیاب ہیں۔ Direct URL سے صرف ایسی فائلیں محفوظ کریں جنہیں ڈاؤن لوڈ کرنے کی آپ کو اجازت ہو؛ پلیٹ فارم پابندیوں یا DRM کو بائی پاس نہیں کیا جاتا۔</div><div class="field"><label>موبائل سے فائل منتخب کریں</label><input type="file" id="mediaPicker" accept="audio/*,video/*" multiple></div><div class="row"><button class="secondary" id="repeatToggle" type="button">🔁 Repeat: Off</button><button class="secondary" id="clearMedia" type="button">فہرست صاف کریں</button></div><div id="mediaNow" class="notice" style="margin-top:10px">کوئی فائل منتخب نہیں کی گئی۔</div><div id="mediaList" style="margin-top:10px"><div class="empty">آپ کی فائلیں یہاں نظر آئیں گی۔</div></div><div class="field"><label>Direct audio/video file URL (اختیاری)</label><input id="mediaUrl" type="url" placeholder="https://example.com/your-file.mp3"></div><button class="primary" id="downloadMediaUrl" type="button" style="width:100%">⬇ Direct File Download</button><div class="field"><audio id="audioPlayer" controls style="width:100%;display:none"></audio><video id="videoPlayer" controls playsinline style="width:100%;max-height:260px;display:none;background:#111;border-radius:12px"></video></div><div class="muted">MP3/HD کوالٹی اصل فائل کے فارمیٹ پر منحصر ہے؛ یہ پلیئر فائل کو تبدیل نہیں کرتا۔</div></div></section><section class="view" id="transactions"><div class="card"><h2>تمام انٹریز · History</h2><p class="muted">ایک یا کئی انٹری منتخب کریں، پھر صرف منتخب ریکارڈ حذف کریں۔ باقی ڈیٹا محفوظ رہے گا۔</p><button class="danger" id="deleteSelectedTx" type="button" style="width:100%;margin:8px 0" disabled>منتخب انٹریاں حذف کریں (0)</button><div class="field"><select id="filter"><option value="all">تمام ریکارڈ</option><option value="income">صرف آمدنی</option><option value="expense">صرف اخراجات</option><option value="transfer">صرف منتقلی</option><option value="folder">فولڈر کے حساب سے</option></select></div><div id="allTx"></div></div></section>
 <section class="view" id="currency">
 <div class="card"><h2>لائیو کرنسی کنورٹر · Exchange Rate</h2><div class="notice">انٹرنیٹ دستیاب ہو تو تازہ ایکسچینج ریٹ حاصل ہوگا۔ نیٹ نہ ہو تو آخری محفوظ شدہ ریٹ دکھایا جائے گا۔ یہ اوسط مارکیٹ ریٹ ہے؛ بینک یا ایکسچینج کمپنی کا اصل ریٹ مختلف ہو سکتا ہے۔</div>
 <div class="field"><label>کرنسی منتخب کریں</label><select id="currencyCode"><option value="USD">USD · امریکی ڈالر</option><option value="GBP">GBP · برطانوی پاؤنڈ</option><option value="EUR">EUR · یورو</option><option value="AED">AED · اماراتی درہم</option><option value="SAR">SAR · سعودی ریال</option><option value="INR">INR · بھارتی روپیہ</option><option value="CAD">CAD · کینیڈین ڈالر</option><option value="AUD">AUD · آسٹریلین ڈالر</option><option value="CNY">CNY · چینی یوآن</option><option value="JPY">JPY · جاپانی ین</option><option value="TRY">TRY · ترک لیرا</option></select></div>
@@ -294,7 +294,7 @@ const folderData = {
  bank:{title:'🏦 Bank / Installments',items:['بینک قسط','قرض کی قسط','بینک چارجز','ATM / سروس چارجز','بینک میں جمع','بینک سے نکلوایا','دیگر بینک خرچہ']},
  trading:{title:'📈 Trading & Platforms',items:['IQ Option','Quotex','Melbet','Expert Option','Deposit','Withdrawal','Trading Profit','Trading Loss']},
  wallets:{title:'💳 Wallets & Money Transfer',items:['EasyPaisa','JazzCash','Bank','Skrill','Neteller','Custom Wallet','Incoming','Outgoing','Wallet Transfer']},
- privateLifestyle:{title:'🔒 Private Lifestyle',items:['Massage','Podi Chosna','Boobs Chosna','Boobs Between','Boobs Moving on Lun','Gori Style','Front Side Dalna','Back Side Dalna','Face Down','Face Up','Legs Up','Wife On Top']}
+ privateLifestyle:{title:'💗 My Life / میری زندگی',items:['Massage','Podi Chosna','Boobs Chosna','Boobs Between','Boobs Moving on Lun','Gori Style','Front Side Dalna','Back Side Dalna','Face Down','Face Up','Legs Up','Wife On Top']}
 };
 let activeFolder='home';
 function initBudgetFolder(){ $('budgetFolder').innerHTML=Object.entries(folderData).map(([k,v])=>`<option value="${k}">${esc(v.title)}</option>`).join(''); $('budgetFolder').value=activeFolder; }
@@ -526,11 +526,11 @@ function renderPrivateLifestyleFolder(selectedStyle=''){
  const records=data.privateLifestyleRecords;
  const chosen=selectedStyle||'';
  const total=records.reduce((sum,r)=>sum+Number(r.charges||0),0);
- let html=`<div class="private-head"><b>🔒 Private Lifestyle</b><span class="muted">Private records · ذاتی ریکارڈ</span></div>
+ let html=`<div class="private-head"><b>💗 My Life</b><span class="muted">Private records · ذاتی ریکارڈ</span></div>
  <div class="notice" style="margin-top:9px">یہ فولڈر ذاتی ریکارڈ کے لیے ہے۔ ہر اسٹائل کی تاریخ، رقم، دورانیہ اور نوٹس الگ محفوظ ہوں گے۔ یہ ریکارڈ اسی ڈیوائس کے براؤزر میں محفوظ ہوگا، الگ پاس ورڈ یا encryption نہیں ہے؛ ڈیوائس پر اسکرین لاک ضرور رکھیں۔</div>
  <div class="grid" style="margin-top:10px"><div class="wallet"><small>Total Records</small><b>${records.length}</b></div><div class="wallet"><small>Total Charges</small><b>${money(total)}</b></div></div>`;
  if(!chosen){
-  html+=`<div class="muted" style="margin-top:13px">Select Style</div><div class="private-style-grid">${PRIVATE_STYLE_NAMES.map(n=>`<button type="button" class="private-style-btn" data-private-style="${esc(n)}">${esc(n)}</button>`).join('')}</div>`;
+  html+=`<div class="muted" style="margin-top:13px">Select an item · ہر نام کے سامنے علامتی تصویر</div><div class="private-style-grid">${PRIVATE_STYLE_NAMES.map((n,i)=>{const icons=['💆','💋','🌸','🤍','✨','🧘','🌷','🌙','🛏️','🕊️','🦋','💞'];return `<button type="button" class="private-style-btn" data-private-style="${esc(n)}"><span class="my-life-icon">${icons[i]||'💗'}</span><span>${esc(n)}</span></button>`}).join('')}</div>`;
  }else{
   const list=records.filter(r=>r.style===chosen).sort((a,b)=>Number(b.id)-Number(a.id));
   html+=`<div class="private-head" style="margin-top:13px"><b>${esc(chosen)}</b><button class="secondary smallbtn" type="button" id="privateBack">← All Styles</button></div>
@@ -695,8 +695,23 @@ if(installBtn){
  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))showInstallButton();
 }
 
+// Local audio/video library: user-selected files stay on this device in IndexedDB.
+const MEDIA_DB='finance_budget_media_v1',MEDIA_STORE='mediaFiles';let mediaUrls=[],repeatMedia=false;
+function openMediaDB(){return new Promise((resolve,reject)=>{const q=indexedDB.open(MEDIA_DB,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains(MEDIA_STORE))q.result.createObjectStore(MEDIA_STORE,{keyPath:'id'})};q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
+async function mediaAll(){const db=await openMediaDB();return new Promise((resolve,reject)=>{const q=db.transaction(MEDIA_STORE).objectStore(MEDIA_STORE).getAll();q.onsuccess=()=>resolve(q.result||[]);q.onerror=()=>reject(q.error)})}
+async function mediaSave(x){const db=await openMediaDB();return new Promise((resolve,reject)=>{const q=db.transaction(MEDIA_STORE,'readwrite').objectStore(MEDIA_STORE).put(x);q.onsuccess=resolve;q.onerror=()=>reject(q.error)})}
+async function mediaRemove(id){const db=await openMediaDB();return new Promise((resolve,reject)=>{const q=db.transaction(MEDIA_STORE,'readwrite').objectStore(MEDIA_STORE).delete(id);q.onsuccess=resolve;q.onerror=()=>reject(q.error)})}
+async function renderMedia(){const fs=(await mediaAll()).sort((a,b)=>b.added-a.added);$('mediaList').innerHTML=fs.length?fs.map(x=>'<div class="entry"><div style="min-width:0"><b>'+(x.kind==='video'?'🎬 ':'🎵 ')+esc(x.name)+'</b><small>'+(x.size/1048576).toFixed(2)+' MB · '+x.kind.toUpperCase()+'</small></div><div class="row" style="flex:0 0 auto"><button class="primary smallbtn" data-media-play="'+x.id+'">Play</button><button class="secondary smallbtn" data-media-download="'+x.id+'">⬇</button><button class="danger smallbtn" data-media-delete="'+x.id+'">×</button></div></div>').join(''):'<div class="empty">ابھی کوئی فائل محفوظ نہیں</div>'}
+function releaseMedia(){mediaUrls.forEach(URL.revokeObjectURL);mediaUrls=[]}
+async function playMedia(id){const f=(await mediaAll()).find(x=>x.id===id);if(!f)return;releaseMedia();const u=URL.createObjectURL(f.blob);mediaUrls.push(u);$('mediaNow').textContent='Now Playing: '+f.name;const v=f.kind==='video';$('videoPlayer').style.display=v?'block':'none';$('audioPlayer').style.display=v?'none':'block';const el=v?$('videoPlayer'):$('audioPlayer');el.src=u;el.loop=repeatMedia;el.play().catch(()=>{})}
+$('mediaPicker').onchange=async e=>{for(const f of [...e.target.files||[]]){if(!f.type.startsWith('audio/')&&!f.type.startsWith('video/'))continue;await mediaSave({id:'media_'+Date.now()+'_'+Math.random().toString(16).slice(2),name:f.name,size:f.size,kind:f.type.startsWith('video/')?'video':'audio',added:Date.now(),blob:f})}await renderMedia();e.target.value=''}
+$('repeatToggle').onclick=()=>{repeatMedia=!repeatMedia;$('repeatToggle').textContent='🔁 Repeat: '+(repeatMedia?'On':'Off');$('audioPlayer').loop=repeatMedia;$('videoPlayer').loop=repeatMedia}
+$('clearMedia').onclick=async()=>{if(!confirm('کیا تمام محفوظ فائلیں حذف کرنی ہیں؟'))return;for(const f of await mediaAll())await mediaRemove(f.id);releaseMedia();$('audioPlayer').pause();$('videoPlayer').pause();await renderMedia()}
+$('mediaList').addEventListener('click',async e=>{const p=e.target.closest('[data-media-play]'),d=e.target.closest('[data-media-delete]'),dl=e.target.closest('[data-media-download]');if(p)playMedia(p.dataset.mediaPlay);if(d&&confirm('یہ فائل حذف کریں؟')){await mediaRemove(d.dataset.mediaDelete);await renderMedia()}if(dl){const f=(await mediaAll()).find(x=>x.id===dl.dataset.mediaDownload);if(f){const u=URL.createObjectURL(f.blob),a=document.createElement('a');a.href=u;a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)}}})
+$('audioPlayer').addEventListener('ended',()=>{if(repeatMedia)$('audioPlayer').play()});$('videoPlayer').addEventListener('ended',()=>{if(repeatMedia)$('videoPlayer').play()})
+$('downloadMediaUrl').onclick=()=>{const u=$('mediaUrl').value.trim();if(!/^https?:\\/\\//i.test(u)){alert('درست direct file URL درج کریں');return}const a=document.createElement('a');a.href=u;a.download='';a.rel='noopener';a.target='_blank';document.body.appendChild(a);a.click();a.remove()}
 window.addEventListener('online',()=>fetchRates());window.addEventListener('offline',()=>{showRates();updateTradePKR();if(activeFolder==='wallets')renderWalletFolder();$('rateInfo').textContent=data.rates?'آف لائن موڈ: آخری محفوظ شدہ ریٹ استعمال ہو رہا ہے۔':'آف لائن موڈ: ریٹ پہلی بار انٹرنیٹ آنے پر محفوظ ہوگا۔'});
-folderOptions();initBudgetFolder();render();renderPdfs();showRates();fetchRates();
+folderOptions();initBudgetFolder();render();renderPdfs();renderMedia();showRates();fetchRates();
 window.addEventListener('load',()=>setTimeout(()=>document.getElementById('appSplash')?.classList.add('hide'),850));
 setTimeout(()=>document.getElementById('appSplash')?.classList.add('hide'),3000);
 
