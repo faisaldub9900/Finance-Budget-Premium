@@ -1,0 +1,8 @@
+{
+  "appId": "com.shakeelfaisaldub.financebudget",
+  "appName": "Finance Budget",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
