@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Finance Budget Premium",
-  "short_name": "Finance Budget",
+  "name": "Finance Budget Pro",
+  "short_name": "FBP",
   "description": "Personal finance manager with offline-first access.",
   "lang": "ur-PK",
   "dir": "auto",
@@ -10,14 +10,9 @@
   "display": "standalone",
   "display_override": ["standalone", "fullscreen"],
   "orientation": "portrait",
-  "background_color": "#052e2b",
-  "theme_color": "#052e2b",
+  "background_color": "#061a2b",
+  "theme_color": "#061a2b",
   "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
 }
